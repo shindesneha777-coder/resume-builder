@@ -48,7 +48,11 @@ app.post("/verify-payment", (req, res) => {
 
 const path = require("path");
 
-app.use(express.static(__dirname));
+const path = require("path");
+
+app.use(express.static(path.join(__dirname)));
+app.use("/layouts", express.static(path.join(__dirname, "layouts")));
+
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
