@@ -175,26 +175,33 @@
   </div>
 
   <script>
-    const cards = document.querySelectorAll(".layout-card");
-    const continueBtn = document.getElementById("continueBtn");
-    let selectedLayout = null;
+  const cards = document.querySelectorAll(".layout-card");
+  const continueBtn = document.getElementById("continueBtn");
+  let selectedLayout = null;
 
-    cards.forEach(card => {
-      card.addEventListener("click", () => {
-        cards.forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+      cards.forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
 
-        selectedLayout = card.dataset.layout;
-        localStorage.setItem("selectedLayout", selectedLayout);
-        continueBtn.classList.add("enabled");
-      });
+      selectedLayout = card.dataset.layout;
+
+      // ✅ PERMANENT FIX
+      localStorage.setItem("finalLayout", selectedLayout);
+
+      continueBtn.classList.add("enabled");
     });
+  });
 
-    continueBtn.addEventListener("click", () => {
-      if (!selectedLayout) return;
-      window.location.href = `backend/layouts/layout-${selectedLayout}.html`;
-    });
-  </script>
+  continueBtn.addEventListener("click", () => {
+    if (!selectedLayout) return;
+
+    // ✅ ALWAYS go to preview
+    window.location.href = "/preview.html";
+  });
+</script>
+
+
 
 </body>
 </html>
