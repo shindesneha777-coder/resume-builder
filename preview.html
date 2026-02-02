@@ -105,10 +105,11 @@
   const layout = localStorage.getItem("finalLayout");
 
   const layoutMap = {
-    a: "/backend/layouts/layout-a.html",
-    b: "/backend/layouts/layout-b.html",
-    c: "/backend/layouts/layout-c.html"
-  };
+  a: "/layouts/layout-a.html",
+  b: "/layouts/layout-b.html",
+  c: "/layouts/layout-c.html"
+};
+
 
   if (!layout || !layoutMap[layout]) {
     alert("No layout selected");
