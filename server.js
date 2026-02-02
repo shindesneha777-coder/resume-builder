@@ -45,6 +45,16 @@ app.post("/verify-payment", (req, res) => {
   res.json({ success: expectedSignature === razorpay_signature });
 });
 
-app.listen(5000, () => {
-  console.log("Backend running on port 5000");
+
+const path = require("path");
+
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port", PORT);
 });
