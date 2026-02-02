@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resume – Layout B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Layout B CSS -->
+  <link rel="stylesheet" href="layout-b.css" />
+</head>
+
+<body>
+
+<div class="resume">
+
+  <!-- ================= HEADER ================= -->
+  <header class="resume-header">
+    <h1 id="name"></h1>
+
+    <p class="contact-line">
+      <span id="email"></span>
+      <span id="phone"></span>
+      <span id="location"></span>
+    </p>
+
+    <p class="linkedin" id="linkedin"></p>
+
+    <h2 class="title" id="title"></h2>
+
+    <p class="summary" id="summary"></p>
+  </header>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="section">
+    <h3 class="section-title">Experience</h3>
+    <div id="experience"></div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="section">
+    <h3 class="section-title">Education</h3>
+    <div id="education"></div>
+  </section>
+
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section class="section">
+    <h3 class="section-title">Achievements</h3>
+    <ul id="achievements"></ul>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section class="section">
+    <h3 class="section-title">Certifications</h3>
+    <ul id="certifications"></ul>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section">
+    <h3 class="section-title">Skills</h3>
+    <ul id="skills"></ul>
+  </section>
+
+  <!-- ================= LANGUAGES ================= -->
+  <section class="section" id="languagesSection">
+    <h3 class="section-title">Languages</h3>
+    <ul id="languages"></ul>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projectsSection">
+    <h3 class="section-title">Projects</h3>
+
+    <div class="project">
+      <h4 id="projectTitle"></h4>
+      <p id="projectDescription"></p>
+      <p class="tools" id="projectTools"></p>
+    </div>
+  </section>
+
+  <!-- ================= DECLARATION ================= -->
+  <section class="section declaration" id="declarationSection">
+    <hr />
+    <p id="declarationText"></p>
+  </section>
+
+</div>
+
+<!-- ================= ACTION BUTTONS (ADDED) ================= -->
+<div class="layout-actions">
+  <button class="secondary" onclick="goBack()">← Back to layouts</button>
+  <button class="primary" onclick="selectFinal()">Select this layout</button>
+</div>
+
+<!-- ================= DATA LOADER ================= -->
+<script>
+  const data = JSON.parse(localStorage.getItem("resumeData"));
+  if (!data) {
+    alert("No resume data found. Please fill the form first.");
+  }
+
+  /* ===== BASIC INFO ===== */
+  document.getElementById("name").textContent = data.name || "";
+  document.getElementById("title").textContent = data.title || "";
+  document.getElementById("summary").textContent = data.summary || "";
+
+  document.getElementById("email").textContent = data.email || "";
+  document.getElementById("phone").textContent = data.phone || "";
+  document.getElementById("location").textContent = data.location || "";
+
+  if (data.linkedin) {
+    document.getElementById("linkedin").textContent = data.linkedin;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  const expContainer = document.getElementById("experience");
+  expContainer.innerHTML = "";
+
+  data.experience.forEach(exp => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+      <h4>${exp.title}</h4>
+      <div class="company">${exp.company}</div>
+      <div class="duration">${exp.duration}</div>
+      <ul>
+        ${exp.responsibilities
+          .split("\n")
+          .filter(r => r.trim())
+          .map(r => `<li>${r}</li>`)
+          .join("")}
+      </ul>
+    `;
+    expContainer.appendChild(div);
+  });
+
+  /* ===== EDUCATION ===== */
+  const eduContainer = document.getElementById("education");
+  eduContainer.innerHTML = "";
+
+  data.education.forEach(edu => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+      <h4>${edu.degree}</h4>
+      <div>${edu.institution}</div>
+      <div class="duration">${edu.duration}</div>
+      <p>${edu.details || ""}</p>
+    `;
+    eduContainer.appendChild(div);
+  });
+
+  /* ===== ACHIEVEMENTS ===== */
+  const achList = document.getElementById("achievements");
+  achList.innerHTML = "";
+  data.achievements.split("\n").forEach(a => {
+    if (a.trim()) {
+      const li = document.createElement("li");
+      li.textContent = a;
+      achList.appendChild(li);
+    }
+  });
+
+  /* ===== CERTIFICATIONS ===== */
+  const certList = document.getElementById("certifications");
+  certList.innerHTML = "";
+  data.certifications.split("\n").forEach(c => {
+    if (c.trim()) {
+      const li = document.createElement("li");
+      li.textContent = c;
+      certList.appendChild(li);
+    }
+  });
+
+  /* ===== SKILLS ===== */
+  const skillsList = document.getElementById("skills");
+  skillsList.innerHTML = "";
+  data.skills.forEach(skill => {
+    const li = document.createElement("li");
+    li.textContent = skill;
+    skillsList.appendChild(li);
+  });
+
+  /* ===== LANGUAGES ===== */
+  const languagesList = document.getElementById("languages");
+  if (data.languages && data.languages.length > 0) {
+    languagesList.innerHTML = "";
+    data.languages.forEach(lang => {
+      const li = document.createElement("li");
+      li.textContent = lang;
+      languagesList.appendChild(li);
+    });
+  } else {
+    document.getElementById("languagesSection").style.display = "none";
+  }
+
+  /* ===== PROJECTS ===== */
+  if (data.projects && data.projects.title) {
+    document.getElementById("projectTitle").textContent = data.projects.title;
+    document.getElementById("projectDescription").textContent = data.projects.description;
+    document.getElementById("projectTools").textContent = data.projects.tools;
+  } else {
+    document.getElementById("projectsSection").style.display = "none";
+  }
+
+  /* ===== DECLARATION ===== */
+  if (data.declarationEnabled) {
+    document.getElementById("declarationText").textContent = data.declarationText;
+  } else {
+    document.getElementById("declarationSection").style.display = "none";
+  }
+
+  /* ===== BUTTON ACTIONS ===== */
+  function goBack() {
+    window.location.href = "/layout-select.html";
+  }
+
+  function selectFinal() {
+    localStorage.setItem("finalLayout", "b");
+    window.location.href = "/preview.html";
+  }
+</script>
+
+</body>
+</html>

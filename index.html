@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Simple Resume Builder</h1>
+<p>Create a clean professional resume in minutes.</p>
+
+<div class="builder-container">
+
+<!-- ================= LEFT FORM ================= -->
+
+<form id="resume-form">
+
+  <!-- BASIC INFO -->
+  <label>Your Name</label>
+  <input type="text" id="nameInput" placeholder="Enter your full name">
+
+  <label>Professional Title</label>
+  <input type="text" id="titleInput" placeholder="e.g. Medical Graduate | Healthcare Management">
+
+  <label>Professional Summary</label>
+  <textarea id="summaryInput" rows="4"
+    placeholder="Brief professional summary (2–4 lines)"></textarea>
+
+  <!-- EXPERIENCE -->
+  <h2>
+    Experience
+    <button type="button" id="addExperience" class="add-btn">+</button>
+  </h2>
+
+  <div id="experience-container">
+    <div class="experience-block">
+      <button type="button" class="delete-exp">🗑</button>
+
+      <label>Job Title</label>
+      <input type="text" class="jobTitle" placeholder="e.g. Medical Intern / RMO">
+
+      <label>Organization</label>
+      <input type="text" class="company" placeholder="Hospital / Organization">
+
+      <label>Duration</label>
+      <input type="text" class="duration" placeholder="e.g. Jan 2023 – Jan 2024">
+
+      <label>Responsibilities</label>
+      <textarea class="responsibilities" rows="3"
+        placeholder="• Patient care
+• ICU duty
+• Documentation"></textarea>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <h2>Achievements</h2>
+  <textarea id="achievementsInput" rows="4"
+    placeholder="• Reduced patient waiting time by 20%
+• Assisted in managing 50+ OPD patients daily">
+  </textarea>
+
+  <!-- CERTIFICATIONS -->
+  <h2>Certifications</h2>
+  <textarea id="certificationsInput" rows="3"
+    placeholder="• Certified Nutritionist – XYZ Institute">
+  </textarea>
+
+  <!-- EDUCATION -->
+  <h2>
+    Education
+    <button type="button" id="addEducation" class="add-btn">+</button>
+  </h2>
+
+  <div id="education-container">
+    <div class="education-block">
+      <button type="button" class="delete-edu">🗑</button>
+
+      <label>Degree</label>
+      <input type="text" class="degree" placeholder="e.g. MBBS">
+
+      <label>Institution</label>
+      <input type="text" class="institution" placeholder="College / University">
+
+      <label>Duration</label>
+      <input type="text" class="eduDuration" placeholder="e.g. 2018 – 2024">
+
+      <label>Details</label>
+      <textarea class="eduDetails" rows="2"
+        placeholder="Honors, specialization"></textarea>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <h2>Skills</h2>
+  <textarea id="skillsInput" rows="3"
+    placeholder="• Patient Care
+• ICU Care"></textarea>
+
+<!-- LANGUAGES -->
+<h2>Languages</h2>
+<textarea
+  id="languagesInput"
+  rows="3"
+  placeholder="• English – Fluent
+• Hindi – Native
+• French – Professional">
+</textarea>
+
+
+  <!-- CONTACT -->
+  <h2>Contact Details</h2>
+  <input type="email" id="emailInput" placeholder="Email">
+  <input type="text" id="phoneInput" placeholder="Phone">
+  <input type="text" id="locationInput" placeholder="City, Country">
+
+  <label>LinkedIn / Portfolio (optional)</label>
+  <input type="text" id="linkedinInput" placeholder="linkedin.com/in/yourname">
+
+  <!-- DECLARATION -->
+  <h2>Declaration</h2>
+  <label>
+    <input type="checkbox" id="declarationToggle">
+    Include Declaration
+  </label>
+
+  <textarea id="declarationInput" rows="3"
+    placeholder="I hereby declare that the information provided above is true."
+    style="display:none;"></textarea>
+
+  <!-- PROJECTS -->
+  <h2>Projects</h2>
+  <label>Project Title</label>
+  <input type="text" id="projectTitleInput">
+
+  <label>Project Description</label>
+  <textarea id="projectDescriptionInput" rows="4"></textarea>
+
+  <label>Tools / Technologies</label>
+  <input type="text" id="projectToolsInput">
+
+</form>
+
+<!-- ================= RIGHT PREVIEW ================= -->
+
+<div id="resume-preview">
+  <h2 id="previewName">Your Name</h2>
+  <p id="previewContact">Email | Phone | Location</p>
+  <p id="previewLinkedIn" style="display:none;"></p>
+
+  <h3 id="previewTitle">Professional Title</h3>
+  <p id="previewSummary">Professional summary will appear here.</p>
+
+  <h2>Experience</h2>
+  <div id="previewExperience"></div>
+
+  <h2>Education</h2>
+  <div id="previewEducation"></div>
+
+<h2>Achievements</h2>
+<ul id="previewAchievements"></ul>
+
+<h2>Certifications</h2>
+<ul id="previewCertifications"></ul>
+
+
+  <h2>Skills</h2>
+  <ul id="previewSkills">
+    <li>Skills will appear here</li>
+  </ul>
+
+<h2>Languages</h2>
+<ul id="previewLanguages"></ul>
+
+  <h2>Projects</h2>
+  <h3 id="previewProjectTitle"></h3>
+  <p id="previewProjectDescription"></p>
+  <p id="previewProjectTools"></p>
+
+  <div id="previewDeclaration" style="display:none;">
+    <hr>
+    <p id="previewDeclarationText"></p>
+  </div>
+</div>
+
+</div> <!-- END builder-container -->
+
+<!-- ================= BOTTOM ACTION BAR ================= -->
+<button class="choose-layout-btn" onclick="saveAndGoToLayout()">
+                          Choose Layout
+</button>
+
+
+
+
+<script src="script.js"></script>
+
+
+<script>
+function saveResumeData() {
+  
+
+
+  /* ========= EXPERIENCE ========= */
+  const experience = [];
+  document.querySelectorAll(".experience-block").forEach(block => {
+    experience.push({
+      title: block.querySelector(".jobTitle")?.value || "",
+      company: block.querySelector(".company")?.value || "",
+      duration: block.querySelector(".duration")?.value || "",
+      responsibilities: block.querySelector(".responsibilities")?.value || ""
+    });
+  });
+
+  /* ========= EDUCATION ========= */
+  const education = [];
+  document.querySelectorAll(".education-block").forEach(block => {
+    education.push({
+      degree: block.querySelector(".degree")?.value || "",
+      institution: block.querySelector(".institution")?.value || "",
+      duration: block.querySelector(".eduDuration")?.value || "",
+      details: block.querySelector(".eduDetails")?.value || ""
+    });
+  });
+
+  
+
+  /* ========= FINAL DATA OBJECT ========= */
+  const resumeData = {
+    name: document.getElementById("nameInput").value,
+    title: document.getElementById("titleInput").value,
+    summary: document.getElementById("summaryInput").value,
+
+    email: document.getElementById("emailInput").value,
+    phone: document.getElementById("phoneInput").value,
+    location: document.getElementById("locationInput").value,
+    linkedin: document.getElementById("linkedinInput").value,
+
+    skills: document.getElementById("skillsInput").value
+      .split("\n")
+      .filter(s => s.trim()),
+
+ languages: document.getElementById("languagesInput").value
+    .split("\n")
+    .map(l => l.trim())
+    .filter(l => l),
+
+
+
+    achievements: document.getElementById("achievementsInput").value,
+    certifications: document.getElementById("certificationsInput").value,
+
+    projects: {
+      title: document.getElementById("projectTitleInput").value,
+      description: document.getElementById("projectDescriptionInput").value,
+      tools: document.getElementById("projectToolsInput").value
+    },
+
+    declarationEnabled: document.getElementById("declarationToggle").checked,
+    declarationText: document.getElementById("declarationInput").value,
+
+    experience,
+    education
+  };
+
+  localStorage.setItem("resumeData", JSON.stringify(resumeData));
+}
+</script>
+
+
+<script>
+/* ===== ACHIEVEMENTS LIVE PREVIEW ===== */
+const achievementsInput = document.getElementById("achievementsInput");
+const previewAchievements = document.getElementById("previewAchievements");
+
+if (achievementsInput && previewAchievements) {
+  achievementsInput.addEventListener("input", () => {
+    previewAchievements.innerHTML = "";
+    achievementsInput.value
+      .split("\n")
+      .filter(a => a.trim())
+      .forEach(a => {
+        const li = document.createElement("li");
+        li.textContent = a;
+        previewAchievements.appendChild(li);
+      });
+  });
+}
+
+/* ===== CERTIFICATIONS LIVE PREVIEW ===== */
+const certificationsInput = document.getElementById("certificationsInput");
+const previewCertifications = document.getElementById("previewCertifications");
+
+if (certificationsInput && previewCertifications) {
+  certificationsInput.addEventListener("input", () => {
+    previewCertifications.innerHTML = "";
+    certificationsInput.value
+      .split("\n")
+      .filter(c => c.trim())
+      .forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = c;
+        previewCertifications.appendChild(li);
+      });
+  });
+}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const languagesInput = document.getElementById("languagesInput");
+  const previewLanguages = document.getElementById("previewLanguages");
+
+  if (!languagesInput || !previewLanguages) return;
+
+  languagesInput.addEventListener("input", () => {
+    previewLanguages.innerHTML = "";
+
+    languagesInput.value
+      .split("\n")
+      .map(l => l.trim())
+      .filter(l => l.length > 0)
+      .forEach(language => {
+        const li = document.createElement("li");
+        li.textContent = language;
+        previewLanguages.appendChild(li);
+      });
+  });
+});
+</script>
+
+
+<script>
+function saveAndGoToLayout() {
+  // Save resume data first
+  if (typeof saveResumeData === "function") {
+    saveResumeData();
+  }
+
+  // Go to layout selection page (NOT final preview)
+  window.location.href = "layout-select.html";
+ 
+}
+</script>
+
+
+</body>
+</html>

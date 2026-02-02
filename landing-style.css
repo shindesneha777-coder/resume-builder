@@ -1,0 +1,248 @@
+/* ================= HERO LAYOUT ================= */
+
+.landing-hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 10%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #eef3ff 0%, #ffffff 60%);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ================= TEXT CONTENT ================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+  color: #3b5cff;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.landing-trust {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 36px;
+}
+
+/* ================= CTA ================= */
+
+.cta-button {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b5cff, #5b7cff);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 32px rgba(59, 92, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(59, 92, 255, 0.45);
+}
+
+/* ================= WHY SECTION ================= */
+
+.why-section {
+  padding: 80px 10%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.why-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.why-card {
+  background: #f9fbff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: left;
+}
+
+.why-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-section {
+    padding: 60px 6%;
+  }
+}
+/* ================= HOW IT WORKS ================= */
+
+.how-it-works {
+  padding: 100px 10%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.how-it-works h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.how-sub {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 60px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.step-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: left;
+}
+
+.step-number {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3b5cff;
+  background: rgba(59, 92, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.step-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .how-it-works h2 {
+    font-size: 34px;
+  }
+}
+.template.left,
+.template.right {
+  opacity: 0.75;
+  transform: rotate(-6deg) scale(0.95);
+}
+/* CTA helper */
+.cta-helper {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Soft pastel shine */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: 50%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(
+    circle,
+    rgba(91, 124, 255, 0.18),
+    transparent 70%
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Who is this for */
+.who-for-section {
+  padding: 60px 10%;
+  text-align: center;
+  background: linear-gradient(135deg, #f6f8ff, #ffffff);
+}
+
+.who-for-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3b5cff;
+  margin-bottom: 16px;
+}
+
+.who-for-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.who-for-list span {
+  padding: 8px 16px;
+  background: #eef2ff;
+  color: #374151;
+  border-radius: 999px;
+  font-size: 14px;
+}

@@ -1,0 +1,214 @@
+/* =====================================================
+   LAYOUT C – CANVA PROFESSIONAL (ATS SAFE)
+   Two-Column • Clean • Editorial • Premium
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* PAGE */
+.resume {
+  max-width: 900px;
+  margin: 48px auto;
+  background: #ffffff;
+  padding: 48px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+
+  display: grid;
+  grid-template-columns: 32% 68%;
+  column-gap: 32px;
+}
+
+/* HEADER */
+.resume-header {
+  grid-column: 1 / -1;
+  margin-bottom: 28px;
+}
+
+.resume-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contact-line {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.contact-line span + span::before {
+  content: " • ";
+  margin: 0 6px;
+}
+
+.linkedin {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #1e293b;
+}
+
+/* LEFT COLUMN (SUBTLE CANVA FEEL) */
+.section.left {
+  background: #f1f5f9;            /* very soft */
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* RIGHT COLUMN */
+.section.right {
+  padding-bottom: 24px;
+}
+
+/* SECTION TITLES */
+.section-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+
+  color: #0f172a;
+  border-bottom: 1px solid #c7d2fe; /* subtle accent */
+  padding-bottom: 6px;
+}
+
+/* EXPERIENCE */
+#experience > div {
+  margin-bottom: 20px;
+}
+
+#experience h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.company {
+  font-size: 14px;
+  color: #475569;
+}
+
+.duration {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+#experience ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+#experience li {
+  margin-bottom: 6px;
+}
+
+/* LISTS */
+ul {
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* PROJECTS */
+.project h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.project p {
+  margin-top: 4px;
+  color: #334155;
+}
+
+/* PRINT */
+@media print {
+  body {
+    background: white;
+  }
+
+  .resume {
+    grid-template-columns: 1fr;
+    padding: 32px;
+    border: none;
+    border-radius: 0;
+  }
+
+  .section.left {
+    background: none;
+    padding: 0;
+  }
+}
+/* ================= ACTION BUTTONS ================= */
+.layout-actions {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #ffffff;
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  border-top: 1px solid #e5e7eb;
+  z-index: 10;
+}
+
+/* COMMON BUTTON */
+.layout-actions button {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* SECONDARY (BACK) */
+.layout-actions .secondary {
+  background: #ffffff;
+  color: #1e3a8a;
+  border: 1.5px solid #c7d2fe;
+}
+
+.layout-actions .secondary:hover {
+  background: #eef2ff;
+}
+
+/* PRIMARY (SELECT) */
+.layout-actions .primary {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.layout-actions .primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}

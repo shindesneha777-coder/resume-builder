@@ -1,0 +1,267 @@
+/* =====================================================
+   LAYOUT B – MODERN CALM (MUTED BLUE PASTEL)
+   ATS-Safe • Minimal • Trustworthy
+   Clean spacing • Soft section bands • Premium feel
+===================================================== */
+
+/* ---------------- RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------------- BASE ---------------- */
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f4f7fa;                 /* muted blue-grey canvas */
+  color: #1f2933;
+  line-height: 1.7;
+  font-size: 15px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------------- PAGE ---------------- */
+.resume {
+  max-width: 820px;
+  margin: 56px auto;
+  background: #ffffff;
+  padding: 64px 72px;
+
+  border: 1px solid #dfe6ee;           /* subtle blue frame */
+  border-radius: 10px;
+}
+
+/* ================= HEADER ================= */
+.resume-header {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+/* NAME */
+.resume-header h1 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #0f172a;
+}
+
+/* CONTACT */
+.contact-line {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.contact-line span + span::before {
+  content: " | ";
+  margin: 0 6px;
+  color: #94a3b8;
+}
+
+/* LINKEDIN */
+.linkedin {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* ROLE / TITLE */
+.title {
+  margin-top: 10px;
+  font-size: 14.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* SUMMARY */
+.summary {
+  margin-top: 26px;
+  font-size: 15px;
+  color: #334155;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  margin-top: 44px;
+}
+
+/* ================= SECTION TITLE (PASTEL BAND) ================= */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+
+  color: #0f172a;
+  background: #eef3f8;                 /* muted pastel blue band */
+
+  padding: 9px 12px;
+  margin-bottom: 26px;
+  border-radius: 2px;
+}
+
+/* ================= EXPERIENCE ================= */
+#experience > div {
+  margin-bottom: 28px;
+}
+
+#experience h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+#experience .company {
+  font-size: 14.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+#experience .duration {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+#experience ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+#experience li {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #1f2933;
+  line-height: 1.55;
+}
+
+/* ================= EDUCATION ================= */
+#education > div {
+  margin-bottom: 24px;
+}
+
+#education h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+#education p {
+  font-size: 14.5px;
+  color: #334155;
+  margin-top: 4px;
+}
+
+#education .duration {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ================= LIST SECTIONS ================= */
+ul {
+  padding-left: 20px;
+}
+
+li {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #1f2933;
+}
+
+/* ================= PROJECTS ================= */
+.project h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.project p,
+.tools {
+  font-size: 15px;
+  color: #334155;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+/* ================= DECLARATION ================= */
+.declaration {
+  margin-top: 42px;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* ================= PRINT ================= */
+@media print {
+  body {
+    background: white;
+  }
+
+  .resume {
+    margin: 0;
+    padding: 32px;
+    border: none;
+    border-radius: 0;
+  }
+
+  .section-title {
+    background: none;
+    border-top: 1px solid #9aa4af;
+    border-bottom: 1px solid #9aa4af;
+    padding: 6px 0;
+    margin-bottom: 20px;
+  }
+}
+/* ================= ACTION BUTTONS ================= */
+.layout-actions {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #ffffff;
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  border-top: 1px solid #e5e7eb;
+  z-index: 10;
+}
+
+/* COMMON BUTTON */
+.layout-actions button {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* SECONDARY (BACK) */
+.layout-actions .secondary {
+  background: #ffffff;
+  color: #1e3a8a;
+  border: 1.5px solid #c7d2fe;
+}
+
+.layout-actions .secondary:hover {
+  background: #eef2ff;
+}
+
+/* PRIMARY (SELECT) */
+.layout-actions .primary {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.layout-actions .primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}

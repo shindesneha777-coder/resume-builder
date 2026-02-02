@@ -1,0 +1,745 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Arial, sans-serif;
+}
+
+/* ================= BASE BODY ================= */
+body {
+  color: #111;
+  background: linear-gradient(180deg, #f6fbff, #ffffff);
+}
+
+/* =================================================
+   LANDING PAGE (WELCOME PAGE)
+   ================================================= */
+
+/* HERO SECTION */
+.landing-hero {
+  min-height: 100vh;
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.landing-hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  max-width: 720px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.landing-hero p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+/* CTA BUTTON */
+.cta-button {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: fit-content;
+  padding: 14px 30px;
+  background: #3b5cff;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(59, 92, 255, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .landing-hero {
+    padding: 70px 6%;
+  }
+
+  .landing-hero h1 {
+    font-size: 38px;
+  }
+}
+
+/* =================================================
+   RESUME BUILDER PAGE
+   ================================================= */
+
+.builder-container {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  height: calc(100vh - 80px);
+}
+
+/* ================= LEFT FORM ================= */
+#resume-form {
+  flex: 1;
+  max-width: 480px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-top: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* ================= RIGHT PREVIEW ================= */
+#resume-preview {
+  width: 794px; /* A4 width */
+  background: #ffffff;
+  padding: 42px 48px;
+  border: 1px solid #cfcfcf;
+  overflow-y: auto;
+}
+
+
+
+/* ================= PREVIEW TYPOGRAPHY ================= */
+#resume-preview h1 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+#resume-preview h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 26px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+#resume-preview h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 10px 0 2px 0;
+}
+
+#resume-preview p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 2px 0;
+}
+
+/* ================= LISTS ================= */
+#resume-preview ul {
+  margin: 6px 0 18px 0;
+  padding-left: 18px;
+}
+
+#resume-preview li {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ================= SCROLLBARS ================= */
+#resume-preview::-webkit-scrollbar,
+#resume-form::-webkit-scrollbar {
+  width: 8px;
+}
+
+#resume-preview::-webkit-scrollbar-thumb,
+#resume-form::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+/* ================= LANDING PAGE UPGRADE ================= */
+
+/* Background glow */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Soft gradient blobs */
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(47,92,255,0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0,200,150,0.12), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.landing-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.landing-hero h1 {
+  margin-bottom: 16px;
+}
+
+.landing-hero p {
+  margin-bottom: 28px;
+}
+
+.landing-hero .trust-line {
+  margin-bottom: 36px;
+}
+
+
+/* Headline emphasis */
+.landing-hero h1 {
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.landing-hero h1 span {
+  color: #2f5cff;
+}
+
+/* Subtitle polish */
+.landing-hero p {
+  font-size: 19px;
+  color: #444;
+}
+
+/* CTA button enhancement */
+.cta-button {
+  background: linear-gradient(135deg, #2f5cff, #5b7cff);
+  box-shadow: 0 12px 30px rgba(47, 92, 255, 0.35);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(47, 92, 255, 0.45);
+}
+
+/* Trust line (optional) */
+.landing-trust {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #666;
+}
+#resume-preview h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 32px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e3e3e3;
+}
+#resume-preview h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+#resume-preview p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 4px 0;
+}
+#resume-preview ul {
+  margin: 8px 0 20px 18px;
+}
+
+#resume-preview li {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.builder-container {
+  max-width: 1100px;
+  margin: 40px auto;
+}
+.builder-container {
+  display: flex;
+  gap: 40px;
+}
+
+#resume-form {
+  flex: 1;
+  min-width: 320px;
+}
+
+.resume-preview {
+  flex: 1;
+  max-width: 500px;
+}
+/* FIX: allow button clicks */
+.landing-hero {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-button {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+h1 {
+  margin-bottom: 6px;
+}
+
+body > p {
+  margin-bottom: 30px;
+  color: #555;
+}
+
+body {
+  background: #f7f9fb;
+}
+
+h1, body > p {
+  text-align: center;
+}
+
+h1 {
+  margin-top: 40px;
+}
+
+body > p {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+:root {
+  --accent: #2563eb; /* calm blue */
+}
+
+h1 {
+  color: var(--accent);
+}
+.builder-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.builder-container {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+#resume-form {
+  padding-right: 30px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.resume-preview {
+  padding-left: 30px;
+}
+body {
+  background: #f2f6ff;
+}
+
+.builder-container {
+  background: #ffffff;
+  border: 1px solid #dbe4ff;
+}
+.builder-container {
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+
+
+
+.landing-hero {
+  background: radial-gradient(
+    circle at top right,
+    #eaf0ff 0%,
+    #f5f8ff 45%,
+    #f6f8fb 70%
+  );
+}
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #3b82f6,
+    #6366f1
+  );
+  opacity: 0.6;
+}
+.landing-hero {
+  border-bottom: 1px solid #e5e7eb;
+}
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-radius: 50%;
+  opacity: 0.12;
+  transform: translateY(-50%);
+  filter: blur(40px);
+}
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+}
+/* ================= SAFE LANDING VISUAL (NON-DESTRUCTIVE) ================= */
+
+/* keep landing hero clean & centered */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft professional background (single idea, no clash) */
+.landing-hero {
+  background: linear-gradient(135deg, #eef3ff 0%, #ffffff 60%);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* subtle abstract graphic (right side, does NOT affect alignment) */
+.landing-hero::after {
+  content: "";
+  position: absolute;
+  right: -160px;
+  top: 50%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 92, 255, 0.18),
+    transparent 70%
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* ================= LANDING FRAME (SAFE & CLEAN) ================= */
+
+/* visual frame without card */
+.landing-hero {
+  box-shadow:
+    inset 0 1px 0 rgba(0,0,0,0.04),
+    inset 0 -1px 0 rgba(0,0,0,0.06);
+}
+
+/* limit content width so it feels designed */
+.landing-hero h1,
+.landing-hero p,
+.landing-hero .cta-button {
+  max-width: 680px;
+}
+
+/* subtle divider under headline */
+.landing-hero h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 22px auto 0;
+  background: #3b5cff;
+  border-radius: 2px;
+}
+/* Section headings in brand blue */
+section h2 {
+  color: #3b5cff;
+}
+/* ================= TEMPLATE PREVIEW ================= */
+
+.template-preview {
+  padding: 60px 10% 40px;
+  text-align: center;
+}
+
+.template-preview h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #3b5cff;
+  margin-bottom: 40px;
+}
+
+/* row */
+.template-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  align-items: flex-end;
+}
+
+.template-note {
+  text-align: center;
+  max-width: 680px;
+  margin: 14px auto 52px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* card base */
+.template-card {
+  width: 180px;
+  height: 240px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+/* fake resume lines */
+.template-card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  right: 16px;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  box-shadow:
+    0 16px 0 #e5e7eb,
+    0 32px 0 #e5e7eb,
+    0 56px 0 #e5e7eb,
+    0 80px 0 #e5e7eb,
+    0 110px 0 #e5e7eb;
+}
+
+/* tilts */
+.tilt-left {
+  transform: rotate(-6deg);
+}
+
+.tilt-center {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.tilt-right {
+  transform: rotate(6deg);
+}
+
+/* mobile: keep it clean */
+@media (max-width: 900px) {
+  .template-row {
+    gap: 20px;
+  }
+
+  .template-card {
+    width: 140px;
+    height: 200px;
+  }
+}
+
+.layout-card.selected {
+  border-color: #4f6ef7;
+  box-shadow: 0 12px 28px rgba(79, 110, 247, 0.25);
+}
+
+.layout-card.selected::after {
+  content: "Selected";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #4f6ef7;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.layout-card {
+  position: relative;
+}
+/* Paywall Modal */
+.paywall-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.paywall-modal {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.paywall-modal h2 {
+  margin-bottom: 12px;
+}
+
+.paywall-modal p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.paywall-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.paywall-actions button {
+  flex: 1;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+#cancelPay {
+  background: #e5e7eb;
+}
+
+#confirmPay {
+  background: #4f6ef7;
+  color: white;
+}
+.hero-content h1 {
+  color: #3b5cff;
+}
+/* ================= FOOTER ================= */
+
+.site-footer {
+  background: #f6f9ff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.footer-links {
+  font-size: 14px;
+}
+
+.footer-links a {
+  color: #3b5cff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-links span {
+  margin: 0 8px;
+  color: #9ca3af;
+}
+
+/* ===== FINAL LANDING OVERRIDES (DO NOT DUPLICATE ABOVE) ===== */
+
+.template-preview {
+  text-align: center;
+}
+
+.template-preview h2 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #3b5cff;
+}
+
+.template-note {
+  text-align: center;
+  max-width: 720px;
+  margin: 18px auto 48px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ensure cards are centered */
+.template-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+/* ================= BOTTOM CHOOSE LAYOUT BUTTON ================= */
+
+.choose-layout-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 70px; /* space from content + bottom */
+}
+
+.choose-layout-btn {
+  width: 360px;
+  height: 46px;
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #3b5cff, #6a86ff);
+  color: #fff;
+
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+
+  box-shadow: 0 10px 26px rgba(59, 92, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choose-layout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(59, 92, 255, 0.45);
+}

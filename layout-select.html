@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Resume Layout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* ================= BASE ================= */
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f6f8fc;
+      color: #0f172a;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1e3a8a; /* professional deep blue */
+}
+
+
+    .subtitle {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 56px;
+    }
+
+    /* ================= GRID ================= */
+    .layouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    /* ================= CARD ================= */
+    .layout-card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .layout-card:hover {
+      border-color: #4f6ef7;
+      transform: translateY(-4px);
+    }
+
+    .layout-card.selected {
+      border-color: #4f6ef7;
+      box-shadow: 0 0 0 4px rgba(79,110,247,0.15);
+    }
+
+    /* ================= TEXT ================= */
+    .layout-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .layout-tagline {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .layout-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .layout-meta span {
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ================= CTA ================= */
+    .actions {
+      display: flex;
+      justify-content: center;
+    }
+
+    #continueBtn {
+      padding: 16px 48px;
+      font-size: 16px;
+      border-radius: 14px;
+      border: none;
+      background: #4f6ef7;
+      color: white;
+      cursor: pointer;
+      opacity: 0.4;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    #continueBtn.enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Choose a resume layout</h1>
+    <p class="subtitle">
+      All layouts are ATS-safe and recruiter-approved.  
+      Preview is free. Download PDF after selection.
+    </p>
+
+    <div class="layouts">
+
+      <!-- Layout A -->
+      <div class="layout-card" data-layout="a">
+        <div class="layout-title">Layout A · Classic Premium</div>
+        <div class="layout-tagline">
+          Clean, single-column resume trusted by recruiters worldwide.
+        </div>
+        <div class="layout-meta">
+          <span>✔ ATS-friendly</span>
+          <span>✔ Best for doctors & corporate roles</span>
+          <span>✔ Traditional, professional tone</span>
+        </div>
+      </div>
+
+      <!-- Layout B -->
+      <div class="layout-card" data-layout="b">
+        <div class="layout-title">Layout B · Modern Calm</div>
+        <div class="layout-tagline">
+          Soft spacing with clear sections for easy reading.
+        </div>
+        <div class="layout-meta">
+          <span>✔ ATS-safe</span>
+          <span>✔ Best for freshers & mid-level roles</span>
+          <span>✔ Balanced and contemporary</span>
+        </div>
+      </div>
+
+      <!-- Layout C -->
+      <div class="layout-card" data-layout="c">
+        <div class="layout-title">Layout C · Structured Pro</div>
+        <div class="layout-tagline">
+          Two-column layout for experience-heavy resumes.
+        </div>
+        <div class="layout-meta">
+          <span>✔ ATS-compatible</span>
+          <span>✔ Best for experienced professionals</span>
+          <span>✔ Space-efficient structure</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button id="continueBtn">Preview Selected Layout</button>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll(".layout-card");
+    const continueBtn = document.getElementById("continueBtn");
+    let selectedLayout = null;
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        selectedLayout = card.dataset.layout;
+        localStorage.setItem("selectedLayout", selectedLayout);
+        continueBtn.classList.add("enabled");
+      });
+    });
+
+    continueBtn.addEventListener("click", () => {
+      if (!selectedLayout) return;
+      window.location.href = `backend/layouts/layout-${selectedLayout}.html`;
+    });
+  </script>
+
+</body>
+</html>
